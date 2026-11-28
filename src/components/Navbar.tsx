@@ -9,6 +9,7 @@ const NAV_ITEMS = [
   { name: 'Organizations', path: '/organizations' },
   { name: 'Individuals', path: '/individuals' },
   { name: 'Speaking', path: '/facilitation' },
+  { name: 'The Book', path: '/the-patterns-we-love-by' },
   { name: 'About', path: '/about' },
   { name: 'Blog', path: '/blog' },
   { name: 'Contact', path: '/contact' },
