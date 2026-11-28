@@ -57,7 +57,7 @@ export const Book: React.FC<BookPageProps> = ({
           name="description"
           content="The Patterns We Love By: Understand Yourself. Transform How You Love. A guided exploration of relationship patterns, emotional self-awareness, and intentional connection by Sheri-Rae."
         />
-        <link rel="canonical" href="https://theconsciouscollective.ca/the-patterns-we-love-by" />
+        <link rel="canonical" href="https://theconsciouscollective.ca/books/the-patterns-we-love-by" />
         <meta property="og:title" content="The Patterns We Love By — New Book by Sheri-Rae" />
         <meta
           property="og:description"

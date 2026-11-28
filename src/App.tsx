@@ -54,7 +54,9 @@ export default function App() {
             <Route path="/services/:id" element={<ServiceDetail />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
+            <Route path="/books/the-patterns-we-love-by" element={<Book />} />
             <Route path="/the-patterns-we-love-by" element={<Book />} />
+            <Route path="/books" element={<Book />} />
             <Route path="/book" element={<Book />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
