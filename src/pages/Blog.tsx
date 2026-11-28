@@ -1,23 +1,31 @@
 import React, { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'motion/react';
-import { ArrowRight } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { ArrowRight, Eye } from 'lucide-react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Footer } from '../components/Footer';
-import { publishedBlogPosts as posts } from '../data/blogs';
+import { getActiveBlogPosts, isPostReleased } from '../data/blogs';
 
 const categories = ['All', 'Leadership', 'Culture', 'Relationships', 'HR Advisory', 'Team Performance', 'Personal Growth'];
 
 export const Blog: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState('All');
+  const [searchParams] = useSearchParams();
   const navigate = useNavigate();
+
+  const isPreview = searchParams.get('preview') === 'true' || searchParams.get('preview') === 'all';
+  const posts = getActiveBlogPosts(isPreview);
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
-  const featured = posts.find(p => p.featured);
-  const filtered = posts.filter(p => !p.featured && (activeCategory === 'All' || p.category === activeCategory));
+  const featured = posts.find(p => p.featured) || (posts.length > 0 ? posts[0] : undefined);
+  const filtered = posts.filter(p => p.slug !== featured?.slug && (activeCategory === 'All' || p.category === activeCategory));
+
+  const handlePostClick = (slug: string) => {
+    navigate(isPreview ? `/blog/${slug}?preview=true` : `/blog/${slug}`);
+  };
 
   return (
     <div className="min-h-screen bg-bg">
@@ -30,6 +38,26 @@ export const Blog: React.FC = () => {
         <meta property="og:url" content="https://theconsciouscollective.ca/blog" />
       </Helmet>
       <main className="pt-40 pb-24 px-4 md:px-20 max-w-7xl mx-auto">
+
+        {/* Preview Mode Notification Banner */}
+        {isPreview && (
+          <div className="mb-12 p-4 bg-accent/10 border border-accent/30 rounded-sm flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <Eye className="w-5 h-5 text-accent shrink-0" />
+              <div>
+                <p className="text-xs uppercase tracking-widest text-accent font-bold">
+                  Client Preview Mode Active
+                </p>
+                <p className="text-xs text-primary/70 mt-0.5">
+                  Showing all scheduled articles for 2026 & 2027. Public visitors will only see each article when its calendar release month arrives.
+                </p>
+              </div>
+            </div>
+            <span className="text-[10px] uppercase tracking-widest font-bold px-2.5 py-1 bg-accent text-white rounded-xs whitespace-nowrap">
+              Admin Preview
+            </span>
+          </div>
+        )}
 
         {/* Header — centered */}
         <motion.div
@@ -57,12 +85,19 @@ export const Blog: React.FC = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1 }}
-            onClick={() => navigate(`/blog/${featured.slug}`)}
-          className="mb-20 group cursor-pointer border border-primary/10 rounded-sm overflow-hidden grid grid-cols-1 md:grid-cols-2"
+            onClick={() => handlePostClick(featured.slug)}
+            className="mb-20 group cursor-pointer border border-primary/10 rounded-sm overflow-hidden grid grid-cols-1 md:grid-cols-2"
           >
             <div className="bg-primary p-12 md:p-16 flex flex-col justify-between min-h-[360px]">
               <div>
-                <span className="text-accent text-[15px] uppercase tracking-[0.4em] mb-4 block">Featured - {featured.category}</span>
+                <div className="flex items-center gap-3 mb-4">
+                  <span className="text-accent text-[15px] uppercase tracking-[0.4em] block">Featured - {featured.category}</span>
+                  {!isPostReleased(featured, false) && (
+                    <span className="px-2.5 py-0.5 text-[10px] uppercase tracking-widest font-bold bg-accent/20 text-accent border border-accent/30 rounded-xs">
+                      Releases {featured.date}
+                    </span>
+                  )}
+                </div>
                 <h2 className="text-3xl md:text-4xl font-serif text-white leading-tight mb-6">
                   {featured.title}
                 </h2>
@@ -91,7 +126,7 @@ export const Blog: React.FC = () => {
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`text-[15px] uppercase tracking-[0.2em] font-bold px-4 py-2 rounded-sm transition-all ${
+              className={`text-[15px] uppercase tracking-[0.2em] font-bold px-4 py-2 rounded-sm transition-all cursor-pointer ${
                 activeCategory === cat
                   ? 'bg-primary text-white'
                   : 'text-primary/50 hover:text-primary border border-primary/10 hover:border-primary/30'
@@ -104,33 +139,43 @@ export const Blog: React.FC = () => {
 
         {/* Post Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filtered.map((post, i) => (
-            <motion.article
-              key={post.slug}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.08 }}
-              onClick={() => navigate(`/blog/${post.slug}`)}
-              className="group cursor-pointer border border-primary/10 rounded-sm p-8 hover:border-accent/40 transition-all duration-300 flex flex-col justify-between"
-            >
-              <div>
-                <span className="text-accent text-[15px] uppercase tracking-[0.4em] mb-4 block">{post.category}</span>
-                <h3 className="text-xl font-serif text-primary leading-snug mb-4 group-hover:text-accent transition-colors duration-300">
-                  {post.title}
-                </h3>
-                <p className="text-sm font-body text-primary/70 leading-relaxed">
-                  {post.excerpt}
-                </p>
-              </div>
-              <div className="mt-8 flex items-center justify-between border-t border-primary/5 pt-6">
-                <span className="text-primary/30 text-xs uppercase tracking-widest">{post.date} - {post.readTime}</span>
-                <div className="flex items-center gap-1 text-accent text-[15px] uppercase tracking-[0.3em] font-bold opacity-0 group-hover:opacity-100 transition-opacity">
-                  Read <ArrowRight size={10} />
+          {filtered.map((post, i) => {
+            const isFuture = !isPostReleased(post, false);
+            return (
+              <motion.article
+                key={post.slug}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.08 }}
+                onClick={() => handlePostClick(post.slug)}
+                className="group cursor-pointer border border-primary/10 rounded-sm p-8 hover:border-accent/40 transition-all duration-300 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-accent text-[15px] uppercase tracking-[0.4em] block">{post.category}</span>
+                    {isFuture && (
+                      <span className="px-2 py-0.5 text-[10px] uppercase tracking-widest font-bold bg-accent/20 text-accent border border-accent/30 rounded-xs">
+                        Releases {post.date}
+                      </span>
+                    )}
+                  </div>
+                  <h3 className="text-xl font-serif text-primary leading-snug mb-4 group-hover:text-accent transition-colors duration-300">
+                    {post.title}
+                  </h3>
+                  <p className="text-sm font-body text-primary/70 leading-relaxed">
+                    {post.excerpt}
+                  </p>
                 </div>
-              </div>
-            </motion.article>
-          ))}
+                <div className="mt-8 flex items-center justify-between border-t border-primary/5 pt-6">
+                  <span className="text-primary/30 text-xs uppercase tracking-widest">{post.date} - {post.readTime}</span>
+                  <div className="flex items-center gap-1 text-accent text-[15px] uppercase tracking-[0.3em] font-bold opacity-0 group-hover:opacity-100 transition-opacity">
+                    Read <ArrowRight size={10} />
+                  </div>
+                </div>
+              </motion.article>
+            );
+          })}
         </div>
 
 

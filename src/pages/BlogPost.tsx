@@ -1,15 +1,18 @@
 import React, { useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'motion/react';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Eye } from 'lucide-react';
 import { Footer } from '../components/Footer';
 import { BlogQuiz } from '../components/BlogQuiz';
-import { blogPosts } from '../data/blogs';
+import { blogPosts, isPostReleased } from '../data/blogs';
 
 export const BlogPost: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
+  const [searchParams] = useSearchParams();
   const navigate = useNavigate();
+
+  const isPreview = searchParams.get('preview') === 'true' || searchParams.get('preview') === 'all';
   const post = blogPosts.find(p => p.slug === slug);
 
   useEffect(() => {
@@ -21,8 +24,27 @@ export const BlogPost: React.FC = () => {
       <div className="min-h-screen flex flex-col items-center justify-center p-4 bg-bg">
         <h1 className="text-4xl font-serif text-primary mb-4">Post not found</h1>
         <button 
-          onClick={() => navigate('/blog')} 
+          onClick={() => navigate(isPreview ? '/blog?preview=true' : '/blog')} 
           className="text-accent underline uppercase tracking-widest text-sm rounded-sm cursor-pointer"
+        >
+          Back to Blog
+        </button>
+      </div>
+    );
+  }
+
+  // If the article is scheduled for the future and user does not have preview mode active
+  if (!isPostReleased(post, isPreview)) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center p-6 bg-bg text-center">
+        <span className="text-accent text-[15px] uppercase tracking-[0.4em] mb-4 block">Scheduled Release</span>
+        <h1 className="text-3xl md:text-5xl font-serif text-primary mb-4 max-w-2xl">{post.title}</h1>
+        <p className="text-primary/70 max-w-md mb-8">
+          This article is scheduled to release publicly in <strong className="text-primary">{post.date}</strong>. Check back soon!
+        </p>
+        <button 
+          onClick={() => navigate('/blog')} 
+          className="px-6 py-3 bg-primary text-white text-xs uppercase tracking-widest font-bold rounded-sm cursor-pointer hover:bg-accent transition-colors"
         >
           Back to Blog
         </button>
@@ -32,6 +54,7 @@ export const BlogPost: React.FC = () => {
 
   const excerpt = post.excerpt || post.body[0] || '';
   const postUrl = `https://theconsciouscollective.ca/blog/${post.slug}`;
+  const isFuture = !isPostReleased(post, false);
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -54,14 +77,17 @@ export const BlogPost: React.FC = () => {
     mainEntityOfPage: postUrl,
   };
 
+  const postTitle = post.seoTitle || post.title;
+  const postDesc = post.metaDescription || excerpt;
+
   return (
     <div className="min-h-screen bg-bg">
       <Helmet>
-        <title>{`${post.title} | The Conscious Collective`}</title>
-        <meta name="description" content={excerpt} />
+        <title>{`${postTitle} | The Conscious Collective`}</title>
+        <meta name="description" content={postDesc} />
         <link rel="canonical" href={postUrl} />
-        <meta property="og:title" content={`${post.title} | The Conscious Collective`} />
-        <meta property="og:description" content={excerpt} />
+        <meta property="og:title" content={`${postTitle} | The Conscious Collective`} />
+        <meta property="og:description" content={postDesc} />
         <meta property="og:url" content={postUrl} />
         <meta property="og:type" content="article" />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
@@ -79,6 +105,16 @@ export const BlogPost: React.FC = () => {
           {post.title}
         </h1>
         <p className="text-sm uppercase tracking-[0.3em] text-primary/40 font-body">{post.date} &nbsp;·&nbsp; {post.readTime}</p>
+
+        {isFuture && isPreview && (
+          <div className="max-w-xl mx-auto mt-6 p-3 bg-accent/15 border border-accent/40 rounded-sm inline-flex items-center gap-2">
+            <Eye className="w-4 h-4 text-accent shrink-0" />
+            <span className="text-xs uppercase tracking-widest text-accent font-bold">
+              Preview Mode · Scheduled for release in {post.date}
+            </span>
+          </div>
+        )}
+
         <div className="w-12 h-[2px] bg-accent mx-auto mt-8" />
       </motion.div>
 
@@ -92,7 +128,7 @@ export const BlogPost: React.FC = () => {
         {/* Left — article body */}
         <div className="md:col-span-2 space-y-8">
           <button
-            onClick={() => navigate('/blog')}
+            onClick={() => navigate(isPreview ? '/blog?preview=true' : '/blog')}
             className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-accent font-bold hover:text-primary transition-colors mb-4 cursor-pointer"
           >
             <ArrowLeft size={14} /> Back to all articles
@@ -106,7 +142,7 @@ export const BlogPost: React.FC = () => {
 
           <div className="pt-12 border-t border-primary/10 flex items-center justify-between">
             <button
-              onClick={() => navigate('/blog')}
+              onClick={() => navigate(isPreview ? '/blog?preview=true' : '/blog')}
               className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-accent font-bold hover:text-primary transition-colors cursor-pointer"
             >
               <ArrowLeft size={14} /> Back to all articles
