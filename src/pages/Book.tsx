@@ -12,7 +12,7 @@ interface BookPageProps {
 
 export const Book: React.FC<BookPageProps> = ({
   stripeUrl = 'https://buy.stripe.com/',
-  price = '$28.00 CAD'
+  price = '$16.99 USD'
 }) => {
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -42,11 +42,11 @@ export const Book: React.FC<BookPageProps> = ({
   ];
 
   const highlights = [
+    'Instant digital download (read on any phone, tablet, or laptop)',
+    'Includes free downloadable companion reflection workbook',
     'Gain clarity on recurring relational dynamics and arguments',
     'Understand your personal emotional triggers without judgment',
     'Shift from defensive accommodation to genuine boundaries',
-    'Communicate needs clearly without unstated expectations',
-    'Includes free downloadable companion workbook exercises',
   ];
 
   return (
@@ -134,7 +134,7 @@ export const Book: React.FC<BookPageProps> = ({
 
             <p className="text-xs text-[#1E2522]/50 tracking-wider uppercase font-body flex items-center gap-2 pt-2">
               <ShieldCheck className="w-4 h-4 text-[#3D5247]" />
-              Secure Checkout Powered by Stripe · Free Companion Workbook Included
+              Secure Checkout · USD &amp; CAD Accepted · Free Companion Workbook Included
             </p>
           </motion.div>
 
@@ -350,15 +350,18 @@ export const Book: React.FC<BookPageProps> = ({
             <div className="flex items-start justify-between">
               <div>
                 <span className="text-[11px] uppercase tracking-widest text-[#C2613D] font-bold block">
-                  Trade Paperback Edition
+                  Digital Edition · Instant Download
                 </span>
                 <h3 className="text-2xl font-serif text-[#1F3D26] font-bold">
                   The Patterns We Love By
                 </h3>
-                <p className="text-xs text-[#1E2522]/60 mt-1">By Sheri-Rae</p>
+                <p className="text-xs text-[#1E2522]/60 mt-1">By Sheri-Rae · Includes Companion Workbook</p>
               </div>
               <div className="text-right">
                 <span className="text-2xl font-serif font-bold text-[#1F3D26]">{price}</span>
+                <span className="block text-[10px] text-[#1E2522]/50 font-body uppercase tracking-wider mt-0.5">
+                  USD / CAD at checkout
+                </span>
               </div>
             </div>
 
