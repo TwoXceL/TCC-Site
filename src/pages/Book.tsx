@@ -10,12 +10,14 @@ interface BookPageProps {
   stripeUrl?: string;
   amazonUrl?: string;
   price?: string;
+  regularPrice?: string;
 }
 
 export const Book: React.FC<BookPageProps> = ({
   stripeUrl = 'https://buy.stripe.com/28EeVf1qZ40Ia8ubmm1B600',
   amazonUrl = 'https://www.amazon.com/s?k=The+Patterns+We+Love+By+Sheri-Rae',
-  price = '$16.99 USD'
+  price = '$6.99 USD',
+  regularPrice = '$8.99 USD',
 }) => {
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -24,29 +26,41 @@ export const Book: React.FC<BookPageProps> = ({
   const chapters = [
     {
       title: 'The Patterns We Carry',
-      description: 'Understanding the blueprints we inherit from our upbringing, past relationships, and lived experiences.',
+      description: 'Recognizing the familiar ways we experience connection.',
     },
     {
-      title: 'When Patterns Intersect',
-      description: 'Why two well-intentioned partners inadvertently trigger each other’s deepest protective reactions.',
+      title: 'The Love We Learned',
+      description: 'Exploring the experiences that shaped our understanding of connection.',
     },
     {
-      title: 'Awareness Creates Choice',
-      description: 'How to step out of autopilot reactivity and become curious about your own emotional responses.',
+      title: 'The Pull of the Familiar',
+      description: 'Exploring what draws us toward connection, what keeps us there, and what we may overlook along the way.',
     },
     {
-      title: 'Beyond Artificial Harmony',
-      description: 'Moving past polite silence and unspoken resentment into courageous, clarifying communication.',
+      title: 'The Love I Need',
+      description: 'Understanding what matters to me in relationships.',
     },
     {
-      title: 'The Companion Workbook',
-      description: 'Guided reflection exercises, self-inquiry frameworks, and structured conversations to practice together.',
+      title: 'The Love I Bring',
+      description: 'Understanding how I show up in relationships.',
+    },
+    {
+      title: 'When Our Patterns Meet',
+      description: 'Understanding the dynamics we create together.',
+    },
+    {
+      title: 'The Stories We Tell Ourselves',
+      description: 'Understanding how our interpretations shape our relationship experiences.',
+    },
+    {
+      title: 'What We Say, What We Mean',
+      description: 'Understanding how we communicate our needs, feelings, and experiences.',
     },
   ];
 
   const highlights = [
     'Instant digital download (read on any phone, tablet, or laptop)',
-    'Includes free downloadable companion reflection workbook',
+    'Includes the full 88-page Companion Reflection Workbook',
     'Gain clarity on recurring relational dynamics and arguments',
     'Understand your personal emotional triggers without judgment',
     'Shift from defensive accommodation to genuine boundaries',
@@ -133,7 +147,7 @@ export const Book: React.FC<BookPageProps> = ({
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-6 py-4 border border-[#1F3D26]/20 text-[#1F3D26] text-xs uppercase tracking-[0.25em] font-bold rounded-sm hover:border-[#1F3D26] hover:bg-[#1F3D26]/5 transition-all cursor-pointer"
               >
-                Order Paperback on Amazon <ArrowRight size={14} />
+                Order Paperback on Amazon · $16.99 USD <ArrowRight size={14} />
               </a>
             </div>
 
@@ -210,98 +224,141 @@ export const Book: React.FC<BookPageProps> = ({
       </section>
 
       {/* Chapters / What You’ll Discover */}
-      <section className="py-24 px-4 md:px-12 max-w-6xl mx-auto">
+      <section className="py-24 px-4 md:px-12 max-w-7xl mx-auto">
         <div className="text-center mb-16 space-y-4">
           <span className="text-[#C2613D] text-[13px] uppercase tracking-[0.4em] font-bold block">
             Inside the Book
           </span>
           <h2 className="text-4xl md:text-5xl font-serif text-[#1F3D26]">
-            Key Explorations & Themes
+            Key Explorations &amp; Themes
           </h2>
-          <p className="text-base font-body text-[#1E2522]/70 max-w-2xl mx-auto">
-            Practical tools and self-reflection exercises designed for individuals, couples, and leaders.
+          <p className="text-base font-body text-[#1E2522]/75 max-w-3xl mx-auto leading-relaxed">
+            Guided explorations and self-reflection exercises designed to deepen self-awareness, illuminate relationship patterns, and empower you to make more conscious choices.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {chapters.map((ch, idx) => (
             <motion.div
               key={idx}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.08 }}
-              className="p-8 border border-[#1F3D26]/10 rounded-sm bg-white hover:border-[#C2613D]/40 transition-all flex flex-col justify-between"
+              transition={{ duration: 0.4, delay: idx * 0.05 }}
+              className="p-6 border border-[#1F3D26]/10 rounded-sm bg-white hover:border-[#C2613D]/40 hover:shadow-md transition-all flex flex-col justify-between"
             >
               <div>
-                <span className="text-[11px] uppercase tracking-widest text-[#C2613D] font-bold mb-3 block">
-                  Part 0{idx + 1}
+                <span className="text-[11px] uppercase tracking-widest text-[#C2613D] font-bold mb-2.5 block">
+                  Chapter 0{idx + 1}
                 </span>
-                <h3 className="text-xl font-serif text-[#1F3D26] mb-3">
+                <h3 className="text-lg font-serif text-[#1F3D26] mb-2.5 leading-snug">
                   {ch.title}
                 </h3>
-                <p className="text-sm font-body text-[#1E2522]/70 leading-relaxed">
+                <p className="text-xs font-body text-[#1E2522]/70 leading-relaxed">
                   {ch.description}
                 </p>
               </div>
-              <div className="pt-6 mt-6 border-t border-[#1F3D26]/5 flex items-center gap-2 text-xs uppercase tracking-wider text-[#3D5247] font-bold">
-                <BookOpen size={14} className="text-[#C2613D]" />
-                Guided Reflection
+              <div className="pt-4 mt-5 border-t border-[#1F3D26]/5 flex items-center gap-2 text-[11px] uppercase tracking-wider text-[#3D5247] font-bold">
+                <BookOpen size={13} className="text-[#C2613D]" />
+                Guided Exploration
               </div>
             </motion.div>
           ))}
-
-          {/* Bonus Workbook Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-            className="p-8 bg-[#1F3D26] text-white rounded-sm flex flex-col justify-between"
-          >
-            <div>
-              <span className="text-[11px] uppercase tracking-widest text-[#D1AB76] font-bold mb-3 block">
-                Free Bonus
-              </span>
-              <h3 className="text-xl font-serif text-white mb-3">
-                Companion Workbook
-              </h3>
-              <p className="text-sm font-body text-white/70 leading-relaxed">
-                Includes access to a free downloadable companion workbook filled with self-discovery journaling prompts and communication alignment exercises.
-              </p>
-            </div>
-            <div className="pt-6 mt-6 border-t border-white/10 flex items-center gap-2 text-xs uppercase tracking-wider text-[#D1AB76] font-bold">
-              <Check size={14} /> Included With Every Copy
-            </div>
-          </motion.div>
         </div>
       </section>
 
-      {/* Who This Book Is For */}
-      <section className="py-20 bg-[#F0ECE1] px-4 md:px-12">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10">
-          <div className="p-8 bg-white/80 rounded-sm border border-[#1F3D26]/10 space-y-4">
-            <Heart className="w-8 h-8 text-[#C2613D]" />
-            <h4 className="text-2xl font-serif text-[#1F3D26]">For Individuals</h4>
-            <p className="text-sm font-body text-[#1E2522]/75 leading-relaxed">
-              Gain clarity on your attachment style, emotional triggers, and boundaries before or during dating, without having to change who you are.
-            </p>
-          </div>
+      {/* Companion Workbook Showcase Section */}
+      <section id="workbook" className="py-24 bg-[#FAF6F0] border-y border-[#1F3D26]/10 px-4 md:px-12">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            {/* Visual: Workbook Cover */}
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7 }}
+              className="lg:col-span-5 flex justify-center"
+            >
+              <div className="relative group max-w-sm w-full">
+                <div className="absolute -inset-3 bg-[#C2613D]/15 rounded-2xl blur-xl opacity-70 group-hover:opacity-90 transition-opacity" />
+                <div className="relative rounded-xl overflow-hidden shadow-2xl border border-[#1F3D26]/15 bg-white">
+                  <img
+                    src="/images/workbook-cover.webp"
+                    alt="The Patterns We Love By - Companion Workbook by Sheri-Rae"
+                    className="w-full h-auto object-cover transform group-hover:scale-[1.02] transition-transform duration-500"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="absolute -bottom-3 -right-3 bg-[#1F3D26] text-white px-4 py-2.5 rounded-md shadow-lg border border-white/20">
+                  <span className="text-[10px] uppercase tracking-widest text-[#D1AB76] font-bold block">Included Free</span>
+                  <span className="text-xs font-serif font-bold">88-Page Companion Workbook</span>
+                </div>
+              </div>
+            </motion.div>
 
-          <div className="p-8 bg-white/80 rounded-sm border border-[#1F3D26]/10 space-y-4">
-            <Sparkles className="w-8 h-8 text-[#C2613D]" />
-            <h4 className="text-2xl font-serif text-[#1F3D26]">For Couples</h4>
-            <p className="text-sm font-body text-[#1E2522]/75 leading-relaxed">
-              Break the cycle of having the same repetitive argument. Discover how to create space for processing, candour, and deeper emotional intimacy.
-            </p>
-          </div>
+            {/* Details & Structure */}
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7 }}
+              className="lg:col-span-7 space-y-6"
+            >
+              <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#C2613D]/10 border border-[#C2613D]/25 rounded-full">
+                <BookOpen className="w-3.5 h-3.5 text-[#C2613D]" />
+                <span className="text-[12px] uppercase tracking-[0.3em] font-bold text-[#C2613D]">
+                  Companion Workbook
+                </span>
+              </div>
 
-          <div className="p-8 bg-white/80 rounded-sm border border-[#1F3D26]/10 space-y-4">
-            <BookOpen className="w-8 h-8 text-[#C2613D]" />
-            <h4 className="text-2xl font-serif text-[#1F3D26]">For Leaders</h4>
-            <p className="text-sm font-body text-[#1E2522]/75 leading-relaxed">
-              Relational self-awareness directly influences executive presence and team culture. Learn how interpersonal dynamics shape professional collaboration.
-            </p>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif text-[#1F3D26] leading-tight">
+                88 Pages of Self-Inquiry, Prompts &amp; Relational Mapping
+              </h2>
+
+              <p className="text-base sm:text-lg font-body text-[#1E2522]/80 leading-relaxed">
+                Reading illuminates unconscious patterns; structured reflection helps you choose intentional connection. The official 88-page companion workbook is designed to be completed alongside each chapter, giving you dedicated space to examine your relationship history with curiosity rather than judgment.
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                {[
+                  {
+                    title: 'Chapter-by-Chapter Guided Activities',
+                    desc: 'Targeted self-reflections that move from recognizing familiar patterns to actively choosing conscious responses.',
+                  },
+                  {
+                    title: 'My Relationship Learning Map',
+                    desc: 'Examine the early messages, cultural models, and relationship experiences that shaped your definition of love.',
+                  },
+                  {
+                    title: 'Needs vs. Wants Inventory',
+                    desc: 'Distinguish between essential relationship needs, flexible wants, and unspoken expectations.',
+                  },
+                  {
+                    title: 'Communication Preferences Guide',
+                    desc: 'Practical tools to separate fact, feeling, and story when discussing disagreements and needs.',
+                  },
+                ].map((item, i) => (
+                  <div key={i} className="p-4 bg-white/90 border border-[#1F3D26]/10 rounded-sm space-y-1">
+                    <h4 className="text-sm font-serif font-bold text-[#1F3D26] flex items-center gap-2">
+                      <Check className="w-3.5 h-3.5 text-[#C2613D]" />
+                      {item.title}
+                    </h4>
+                    <p className="text-xs font-body text-[#1E2522]/70 leading-relaxed">
+                      {item.desc}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="pt-2 flex flex-wrap items-center gap-4 text-xs font-body text-[#3D5247] font-semibold">
+                <span className="flex items-center gap-1.5">
+                  <Check className="w-4 h-4 text-[#C2613D]" /> Complete 88-page workbook included free with every digital copy
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <Check className="w-4 h-4 text-[#C2613D]" /> Formatted for digital PDF note-taking or printing at home
+                </span>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -363,9 +420,12 @@ export const Book: React.FC<BookPageProps> = ({
                 <p className="text-xs text-[#1E2522]/60 mt-1">By Sheri-Rae · Includes Companion Workbook</p>
               </div>
               <div className="text-right">
-                <span className="text-2xl font-serif font-bold text-[#1F3D26]">{price}</span>
-                <span className="block text-[10px] text-[#1E2522]/50 font-body uppercase tracking-wider mt-0.5">
-                  USD / CAD at checkout
+                <div className="flex items-baseline justify-end gap-1.5">
+                  <span className="text-xs line-through text-[#1E2522]/40 font-body">{regularPrice}</span>
+                  <span className="text-2xl font-serif font-bold text-[#1F3D26]">{price}</span>
+                </div>
+                <span className="inline-block px-2 py-0.5 bg-[#C2613D]/10 text-[#C2613D] text-[10px] font-bold uppercase tracking-wider rounded-sm mt-0.5">
+                  Launch Special
                 </span>
               </div>
             </div>
@@ -397,7 +457,7 @@ export const Book: React.FC<BookPageProps> = ({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest font-bold text-[#1F3D26] hover:text-[#C2613D] transition-colors"
               >
-                Order Paperback on Amazon <ArrowRight size={12} />
+                Order Paperback on Amazon · $16.99 USD <ArrowRight size={12} />
               </a>
             </div>
 
