@@ -1,7 +1,17 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { motion } from 'motion/react';
-import { ArrowRight, BookOpen, Heart, Sparkles, Check, ShieldCheck, ShoppingBag } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
+import {
+  ArrowRight,
+  BookOpen,
+  Heart,
+  Sparkles,
+  Check,
+  ShieldCheck,
+  ShoppingBag,
+  ChevronLeft,
+  ChevronRight,
+} from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Footer } from '../components/Footer';
 import sheriPortrait from '../assets/images/sheri-headshot.webp';
@@ -19,9 +29,52 @@ export const Book: React.FC<BookPageProps> = ({
   price = '$6.99 USD',
   regularPrice = '$8.99 USD',
 }) => {
+  const bookImages = [
+    {
+      webp: '/images/book-3d-editorial-hero.webp',
+      jpg: '/images/book-3d-editorial-hero.jpg',
+      alt: 'The Patterns We Love By - Editorial Paperback on Linen',
+      title: 'Studio Edition',
+      subtitle: 'Paperback & Digital',
+    },
+    {
+      webp: '/images/book-mockup-lake-hero.webp',
+      jpg: '/images/book-mockup-lake-hero.jpg',
+      alt: 'The Patterns We Love By - Mountain Lake Morning',
+      title: 'Lakeside Reflection',
+      subtitle: 'Morning Stillness',
+    },
+    {
+      webp: '/images/book-mockup-cozy-hero.webp',
+      jpg: '/images/book-mockup-cozy-hero.jpg',
+      alt: 'The Patterns We Love By - Cozy Knit & Latte',
+      title: 'Everyday Moments',
+      subtitle: 'Mindful Reading',
+    },
+    {
+      webp: '/images/book-mockup-sunset-hero.webp',
+      jpg: '/images/book-mockup-sunset-hero.jpg',
+      alt: 'The Patterns We Love By - Sunset by the Water',
+      title: 'Golden Hour',
+      subtitle: 'Intentional Connection',
+    },
+  ];
+
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  // Auto-scroll through photography mockups every 4.5 seconds
+  useEffect(() => {
+    if (isPaused) return;
+    const interval = setInterval(() => {
+      setActiveImageIndex((prev) => (prev + 1) % bookImages.length);
+    }, 4500);
+    return () => clearInterval(interval);
+  }, [isPaused, bookImages.length]);
 
   const chapters = [
     {
@@ -157,34 +210,94 @@ export const Book: React.FC<BookPageProps> = ({
             </p>
           </motion.div>
 
-          {/* Right: Winning 3D Book Presentation */}
+          {/* Right: Interactive Auto-scrolling 3D Book Gallery */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.9, delay: 0.15 }}
-            className="lg:col-span-5 flex justify-center"
+            className="lg:col-span-5 flex flex-col items-center"
           >
-            <div className="relative group max-w-md w-full">
+            <div
+              className="relative group max-w-md w-full"
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => setIsPaused(false)}
+            >
               {/* Subtle background glow */}
               <div className="absolute -inset-4 bg-gradient-to-tr from-[#C2613D]/20 via-[#D1AB76]/15 to-transparent rounded-3xl blur-2xl opacity-70 group-hover:opacity-90 transition-opacity" />
-              
-              {/* Image Frame */}
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-white/60 bg-[#F5EEE4]">
-                <picture>
-                  <source srcSet="/images/book-3d-editorial.webp" type="image/webp" />
-                  <img
-                    src="/images/book-3d-editorial.jpg"
-                    alt="The Patterns We Love By - Book by Sheri-Rae"
-                    className="w-full h-auto object-cover transform group-hover:scale-[1.02] transition-transform duration-500"
-                    loading="eager"
-                  />
-                </picture>
+
+              {/* Main Image Frame with Fixed 896/1000 aspect ratio */}
+              <div className="relative aspect-[896/1000] w-full rounded-2xl overflow-hidden shadow-2xl border border-white/60 bg-[#F5EEE4]">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeImageIndex}
+                    initial={{ opacity: 0, scale: 1.02 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.98 }}
+                    transition={{ duration: 0.5, ease: 'easeInOut' }}
+                    className="absolute inset-0"
+                  >
+                    <picture>
+                      <source srcSet={bookImages[activeImageIndex].webp} type="image/webp" />
+                      <img
+                        src={bookImages[activeImageIndex].jpg}
+                        alt={bookImages[activeImageIndex].alt}
+                        className="w-full h-full object-cover"
+                        loading={activeImageIndex === 0 ? 'eager' : 'lazy'}
+                      />
+                    </picture>
+                  </motion.div>
+                </AnimatePresence>
+
+                {/* Left/Right Arrow Navigation */}
+                <div className="absolute inset-y-0 inset-x-2 flex items-center justify-between pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <button
+                    onClick={() => setActiveImageIndex((prev) => (prev === 0 ? bookImages.length - 1 : prev - 1))}
+                    aria-label="Previous photo"
+                    className="w-9 h-9 rounded-full bg-white/90 backdrop-blur-sm text-[#1F3D26] hover:bg-white hover:scale-105 shadow-md flex items-center justify-center pointer-events-auto transition-all cursor-pointer"
+                  >
+                    <ChevronLeft size={18} />
+                  </button>
+                  <button
+                    onClick={() => setActiveImageIndex((prev) => (prev + 1) % bookImages.length)}
+                    aria-label="Next photo"
+                    className="w-9 h-9 rounded-full bg-white/90 backdrop-blur-sm text-[#1F3D26] hover:bg-white hover:scale-105 shadow-md flex items-center justify-center pointer-events-auto transition-all cursor-pointer"
+                  >
+                    <ChevronRight size={18} />
+                  </button>
+                </div>
+
+                {/* Photo Caption Badge */}
+                <div className="absolute top-4 right-4 bg-black/45 backdrop-blur-md text-white px-3 py-1 rounded-full text-[10px] uppercase tracking-widest font-bold shadow-sm">
+                  {bookImages[activeImageIndex].title}
+                </div>
+
+                {/* Author Badge */}
+                <div className="absolute bottom-4 left-4 bg-white/95 backdrop-blur-sm border border-[#1F3D26]/10 px-4 py-2 rounded-lg shadow-lg">
+                  <span className="text-[9px] uppercase tracking-widest text-[#C2613D] font-bold block">Author</span>
+                  <span className="text-sm font-serif text-[#1F3D26] font-bold">Sheri-Rae</span>
+                </div>
               </div>
 
-              {/* Author Badge */}
-              <div className="absolute -bottom-4 -left-4 bg-white/95 backdrop-blur-sm border border-[#1F3D26]/10 px-5 py-3 rounded-lg shadow-lg">
-                <span className="text-[10px] uppercase tracking-widest text-[#C2613D] font-bold block">Author</span>
-                <span className="text-base font-serif text-[#1F3D26] font-bold">Sheri-Rae</span>
+              {/* Bottom Thumbnail Navigation Pills */}
+              <div className="flex items-center justify-center gap-2.5 mt-5">
+                {bookImages.map((img, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setActiveImageIndex(i)}
+                    aria-label={`Show ${img.title}`}
+                    className={`relative rounded-lg overflow-hidden transition-all duration-300 cursor-pointer ${
+                      activeImageIndex === i
+                        ? 'ring-2 ring-[#C2613D] scale-105 shadow-md opacity-100'
+                        : 'opacity-50 hover:opacity-85'
+                    }`}
+                  >
+                    <img
+                      src={img.webp}
+                      alt={img.title}
+                      className="w-13 h-13 sm:w-14 sm:h-14 object-cover"
+                    />
+                  </button>
+                ))}
               </div>
             </div>
           </motion.div>
