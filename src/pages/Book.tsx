@@ -11,7 +11,7 @@ interface BookPageProps {
 }
 
 export const Book: React.FC<BookPageProps> = ({
-  stripeUrl = 'https://buy.stripe.com/',
+  stripeUrl = 'https://buy.stripe.com/28EeVf1qZ40Ia8ubmm1B600',
   price = '$16.99 USD'
 }) => {
   useEffect(() => {
