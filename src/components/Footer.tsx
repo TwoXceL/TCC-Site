@@ -59,6 +59,7 @@ export const Footer: React.FC = () => {
               { name: 'Organizations', path: '/organizations' },
               { name: 'Individuals', path: '/individuals' },
               { name: 'Speaking', path: '/facilitation' },
+              { name: 'Books', path: '/books/the-patterns-we-love-by' },
               { name: 'About', path: '/about' },
               { name: 'Blog', path: '/blog' }
             ].map(link => (
