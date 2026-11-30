@@ -4,6 +4,7 @@ import { motion } from 'motion/react';
 import { ArrowRight, BookOpen, Heart, Sparkles, Check, ShieldCheck, ShoppingBag } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Footer } from '../components/Footer';
+import sheriPortrait from '../assets/images/sheri-headshot.webp';
 
 interface BookPageProps {
   stripeUrl?: string;
@@ -311,7 +312,7 @@ export const Book: React.FC<BookPageProps> = ({
           <div className="md:col-span-5">
             <div className="rounded-2xl overflow-hidden border border-[#1F3D26]/15 shadow-xl">
               <img
-                src="/images/sheri-headshot.webp"
+                src={sheriPortrait}
                 alt="Sheri-Rae MacLeod"
                 className="w-full h-auto object-cover"
               />
