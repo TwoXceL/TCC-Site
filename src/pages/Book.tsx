@@ -7,11 +7,13 @@ import { Footer } from '../components/Footer';
 
 interface BookPageProps {
   stripeUrl?: string;
+  amazonUrl?: string;
   price?: string;
 }
 
 export const Book: React.FC<BookPageProps> = ({
   stripeUrl = 'https://buy.stripe.com/28EeVf1qZ40Ia8ubmm1B600',
+  amazonUrl = 'https://www.amazon.com/s?k=The+Patterns+We+Love+By+Sheri-Rae',
   price = '$16.99 USD'
 }) => {
   useEffect(() => {
@@ -121,20 +123,22 @@ export const Book: React.FC<BookPageProps> = ({
                 className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#C2613D] text-white text-xs uppercase tracking-[0.25em] font-bold rounded-sm shadow-md hover:bg-[#A84F2E] transition-all cursor-pointer"
               >
                 <ShoppingBag size={16} />
-                Order Your Copy · {price}
+                Get Digital Edition · {price}
               </a>
 
               <a
-                href="#overview"
-                className="inline-flex items-center justify-center gap-2 px-6 py-4 border border-[#1F3D26]/20 text-[#1F3D26] text-xs uppercase tracking-[0.25em] font-bold rounded-sm hover:border-[#1F3D26] transition-all cursor-pointer"
+                href={amazonUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-4 border border-[#1F3D26]/20 text-[#1F3D26] text-xs uppercase tracking-[0.25em] font-bold rounded-sm hover:border-[#1F3D26] hover:bg-[#1F3D26]/5 transition-all cursor-pointer"
               >
-                Explore The Book <ArrowRight size={14} />
+                Order Paperback on Amazon <ArrowRight size={14} />
               </a>
             </div>
 
             <p className="text-xs text-[#1E2522]/50 tracking-wider uppercase font-body flex items-center gap-2 pt-2">
               <ShieldCheck className="w-4 h-4 text-[#3D5247]" />
-              Secure Checkout · USD &amp; CAD Accepted · Free Companion Workbook Included
+              Direct Digital Download · USD &amp; CAD Accepted · Free Companion Workbook Included
             </p>
           </motion.div>
 
@@ -381,8 +385,20 @@ export const Book: React.FC<BookPageProps> = ({
               className="w-full inline-flex items-center justify-center gap-3 py-4 bg-[#C2613D] text-white text-xs uppercase tracking-[0.25em] font-bold rounded-sm shadow hover:bg-[#A84F2E] transition-all cursor-pointer"
             >
               <ShoppingBag size={16} />
-              Proceed to Stripe Checkout
+              Instant Download · {price}
             </a>
+
+            <div className="pt-2 text-center border-t border-[#1F3D26]/10">
+              <span className="text-xs text-[#1E2522]/60 font-body block mb-2">Prefer a physical copy shipped to your door?</span>
+              <a
+                href={amazonUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest font-bold text-[#1F3D26] hover:text-[#C2613D] transition-colors"
+              >
+                Order Paperback on Amazon <ArrowRight size={12} />
+              </a>
+            </div>
 
             <p className="text-[11px] text-center text-[#1E2522]/50 font-body">
               Secure 256-bit SSL encrypted checkout. Credit cards & Apple Pay accepted.
