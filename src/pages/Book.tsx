@@ -25,38 +25,32 @@ interface BookPageProps {
 
 export const Book: React.FC<BookPageProps> = ({
   stripeUrl = 'https://buy.stripe.com/28EeVf1qZ40Ia8ubmm1B600',
-  amazonUrl = 'https://www.amazon.com/s?k=The+Patterns+We+Love+By+Sheri-Rae',
+  amazonUrl = 'https://a.co/d/07JJ6e3E',
   price = '$6.99 USD',
   regularPrice = '$8.99 USD',
 }) => {
-  const bookImages = [
+  const bookImages: Array<{
+    webp?: string;
+    jpg: string;
+    alt: string;
+    title: string;
+    subtitle: string;
+    fit?: 'cover' | 'contain';
+  }> = [
     {
       webp: '/images/book-3d-editorial-hero.webp',
       jpg: '/images/book-3d-editorial-hero.jpg',
       alt: 'The Patterns We Love By - Editorial Paperback on Linen',
       title: 'Studio Edition',
       subtitle: 'Paperback & Digital',
+      fit: 'cover',
     },
     {
-      webp: '/images/book-mockup-lake-hero.webp',
-      jpg: '/images/book-mockup-lake-hero.jpg',
-      alt: 'The Patterns We Love By - Mountain Lake Morning',
-      title: 'Lakeside Reflection',
-      subtitle: 'Morning Stillness',
-    },
-    {
-      webp: '/images/book-mockup-cozy-hero.webp',
-      jpg: '/images/book-mockup-cozy-hero.jpg',
-      alt: 'The Patterns We Love By - Cozy Knit & Latte',
-      title: 'Everyday Moments',
-      subtitle: 'Mindful Reading',
-    },
-    {
-      webp: '/images/book-mockup-sunset-hero.webp',
-      jpg: '/images/book-mockup-sunset-hero.jpg',
-      alt: 'The Patterns We Love By - Sunset by the Water',
-      title: 'Golden Hour',
-      subtitle: 'Intentional Connection',
+      jpg: '/images/book-back-cover-display.jpg',
+      alt: 'The Patterns We Love By - Back Cover',
+      title: 'Back Cover',
+      subtitle: 'Book Overview',
+      fit: 'contain',
     },
   ];
 
@@ -237,11 +231,15 @@ export const Book: React.FC<BookPageProps> = ({
                     className="absolute inset-0"
                   >
                     <picture>
-                      <source srcSet={bookImages[activeImageIndex].webp} type="image/webp" />
+                      {bookImages[activeImageIndex].webp && (
+                        <source srcSet={bookImages[activeImageIndex].webp} type="image/webp" />
+                      )}
                       <img
                         src={bookImages[activeImageIndex].jpg}
                         alt={bookImages[activeImageIndex].alt}
-                        className="w-full h-full object-cover"
+                        className={`w-full h-full ${
+                          bookImages[activeImageIndex].fit === 'contain' ? 'object-contain p-3' : 'object-cover'
+                        }`}
                         loading={activeImageIndex === 0 ? 'eager' : 'lazy'}
                       />
                     </picture>
@@ -292,7 +290,7 @@ export const Book: React.FC<BookPageProps> = ({
                     }`}
                   >
                     <img
-                      src={img.webp}
+                      src={img.webp ?? img.jpg}
                       alt={img.title}
                       className="w-13 h-13 sm:w-14 sm:h-14 object-cover"
                     />
