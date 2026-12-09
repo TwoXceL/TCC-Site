@@ -17,17 +17,13 @@ import { Footer } from '../components/Footer';
 import sheriPortrait from '../assets/images/sheri-headshot.webp';
 
 interface BookPageProps {
-  stripeUrl?: string;
   amazonUrl?: string;
-  price?: string;
-  regularPrice?: string;
+  paperbackPrice?: string;
 }
 
 export const Book: React.FC<BookPageProps> = ({
-  stripeUrl = 'https://buy.stripe.com/28EeVf1qZ40Ia8ubmm1B600',
   amazonUrl = 'https://a.co/d/07JJ6e3E',
-  price = '$6.99 USD',
-  regularPrice = '$8.99 USD',
+  paperbackPrice = '$16.99 USD',
 }) => {
   const bookImages: Array<{
     webp?: string;
@@ -42,7 +38,7 @@ export const Book: React.FC<BookPageProps> = ({
       jpg: '/images/book-3d-editorial-hero.jpg',
       alt: 'The Patterns We Love By - Editorial Paperback on Linen',
       title: 'Studio Edition',
-      subtitle: 'Paperback & Digital',
+      subtitle: 'Paperback Edition',
       fit: 'cover',
     },
     {
@@ -106,8 +102,7 @@ export const Book: React.FC<BookPageProps> = ({
   ];
 
   const highlights = [
-    'Instant digital download (read on any phone, tablet, or laptop)',
-    'Includes the full 88-page Companion Reflection Workbook',
+    'Eight chapters of guided reflections and practical relationship exercises',
     'Gain clarity on recurring relational dynamics and arguments',
     'Understand your personal emotional triggers without judgment',
     'Shift from defensive accommodation to genuine boundaries',
@@ -150,13 +145,6 @@ export const Book: React.FC<BookPageProps> = ({
             description:
               'A guided exploration of relationship patterns, emotional self-awareness, and intentional connection, including an 88-page companion reflection workbook.',
             offers: [
-              {
-                '@type': 'Offer',
-                price: '6.99',
-                priceCurrency: 'USD',
-                availability: 'https://schema.org/InStock',
-                url: stripeUrl,
-              },
               {
                 '@type': 'Offer',
                 price: '16.99',
@@ -214,31 +202,22 @@ export const Book: React.FC<BookPageProps> = ({
               ))}
             </div>
 
-            {/* CTA Buttons */}
+            {/* CTA Button */}
             <div className="pt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
               <a
-                href={stripeUrl}
+                href={amazonUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#C2613D] text-white text-xs uppercase tracking-[0.25em] font-bold rounded-sm shadow-md hover:bg-[#A84F2E] transition-all cursor-pointer"
               >
                 <ShoppingBag size={16} />
-                Get Digital Edition · {price}
-              </a>
-
-              <a
-                href={amazonUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-4 border border-[#1F3D26]/20 text-[#1F3D26] text-xs uppercase tracking-[0.25em] font-bold rounded-sm hover:border-[#1F3D26] hover:bg-[#1F3D26]/5 transition-all cursor-pointer"
-              >
-                Order Paperback on Amazon · $16.99 USD <ArrowRight size={14} />
+                Order Paperback on Amazon · {paperbackPrice} <ArrowRight size={14} />
               </a>
             </div>
 
             <p className="text-xs text-[#1E2522]/50 tracking-wider uppercase font-body flex items-center gap-2 pt-2">
               <ShieldCheck className="w-4 h-4 text-[#3D5247]" />
-              Direct Digital Download · USD &amp; CAD Accepted · Free Companion Workbook Included
+              Available Now in Paperback on Amazon
             </p>
           </motion.div>
 
@@ -439,7 +418,7 @@ export const Book: React.FC<BookPageProps> = ({
                   />
                 </div>
                 <div className="absolute -bottom-3 -right-3 bg-[#1F3D26] text-white px-4 py-2.5 rounded-md shadow-lg border border-white/20">
-                  <span className="text-[10px] uppercase tracking-widest text-[#D1AB76] font-bold block">Included Free</span>
+                  <span className="text-[10px] uppercase tracking-widest text-[#D1AB76] font-bold block">Companion Guide</span>
                   <span className="text-xs font-serif font-bold">88-Page Companion Workbook</span>
                 </div>
               </div>
@@ -501,7 +480,7 @@ export const Book: React.FC<BookPageProps> = ({
 
               <div className="pt-2 flex flex-wrap items-center gap-4 text-xs font-body text-[#3D5247] font-semibold">
                 <span className="flex items-center gap-1.5">
-                  <Check className="w-4 h-4 text-[#C2613D]" /> Complete 88-page workbook included free with every digital copy
+                  <Check className="w-4 h-4 text-[#C2613D]" /> Complete 88-page companion guide structured chapter by chapter
                 </span>
                 <span className="flex items-center gap-1.5">
                   <Check className="w-4 h-4 text-[#C2613D]" /> Formatted for digital PDF note-taking or printing at home
@@ -544,7 +523,7 @@ export const Book: React.FC<BookPageProps> = ({
         </div>
       </section>
 
-      {/* Purchase Section / Stripe Checkout Card */}
+      {/* Purchase Section */}
       <section id="order" className="py-24 bg-[#1F3D26] text-white px-4 md:px-12">
         <div className="max-w-4xl mx-auto text-center space-y-8">
           <span className="text-[#D1AB76] text-[13px] uppercase tracking-[0.4em] font-bold block">
@@ -561,21 +540,15 @@ export const Book: React.FC<BookPageProps> = ({
             <div className="flex items-start justify-between">
               <div>
                 <span className="text-[11px] uppercase tracking-widest text-[#C2613D] font-bold block">
-                  Digital Edition · Instant Download
+                  Paperback Edition
                 </span>
                 <h3 className="text-2xl font-serif text-[#1F3D26] font-bold">
                   The Patterns We Love By
                 </h3>
-                <p className="text-xs text-[#1E2522]/60 mt-1">By Sheri-Rae · Includes Companion Workbook</p>
+                <p className="text-xs text-[#1E2522]/60 mt-1">By Sheri-Rae</p>
               </div>
               <div className="text-right">
-                <div className="flex items-baseline justify-end gap-1.5">
-                  <span className="text-xs line-through text-[#1E2522]/40 font-body">{regularPrice}</span>
-                  <span className="text-2xl font-serif font-bold text-[#1F3D26]">{price}</span>
-                </div>
-                <span className="inline-block px-2 py-0.5 bg-[#C2613D]/10 text-[#C2613D] text-[10px] font-bold uppercase tracking-wider rounded-sm mt-0.5">
-                  Launch Special
-                </span>
+                <span className="text-2xl font-serif font-bold text-[#1F3D26]">{paperbackPrice}</span>
               </div>
             </div>
 
@@ -589,29 +562,18 @@ export const Book: React.FC<BookPageProps> = ({
             </div>
 
             <a
-              href={stripeUrl}
+              href={amazonUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full inline-flex items-center justify-center gap-3 py-4 bg-[#C2613D] text-white text-xs uppercase tracking-[0.25em] font-bold rounded-sm shadow hover:bg-[#A84F2E] transition-all cursor-pointer"
             >
               <ShoppingBag size={16} />
-              Instant Download · {price}
+              Order Paperback on Amazon · {paperbackPrice}
+              <ArrowRight size={14} />
             </a>
 
-            <div className="pt-2 text-center border-t border-[#1F3D26]/10">
-              <span className="text-xs text-[#1E2522]/60 font-body block mb-2">Prefer a physical copy shipped to your door?</span>
-              <a
-                href={amazonUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest font-bold text-[#1F3D26] hover:text-[#C2613D] transition-colors"
-              >
-                Order Paperback on Amazon · $16.99 USD <ArrowRight size={12} />
-              </a>
-            </div>
-
             <p className="text-[11px] text-center text-[#1E2522]/50 font-body">
-              Secure 256-bit SSL encrypted checkout. Credit cards & Apple Pay accepted.
+              Available directly through Amazon.
             </p>
           </div>
         </div>
