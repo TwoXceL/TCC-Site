@@ -129,6 +129,44 @@ export const Book: React.FC<BookPageProps> = ({
         />
         <meta property="og:image" content="https://theconsciouscollective.ca/images/book-3d-editorial.jpg" />
         <meta property="og:type" content="book" />
+        <script type="application/ld+json">
+          {JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'Book',
+            name: 'The Patterns We Love By',
+            author: {
+              '@type': 'Person',
+              name: 'Sheri MacLeod',
+              alternateName: 'Sheri-Rae',
+            },
+            publisher: {
+              '@type': 'Organization',
+              name: 'The Conscious Collective Inc.',
+              url: 'https://theconsciouscollective.ca',
+            },
+            url: 'https://theconsciouscollective.ca/books/the-patterns-we-love-by',
+            sameAs: amazonUrl,
+            image: 'https://theconsciouscollective.ca/images/book-3d-editorial-hero.jpg',
+            description:
+              'A guided exploration of relationship patterns, emotional self-awareness, and intentional connection, including an 88-page companion reflection workbook.',
+            offers: [
+              {
+                '@type': 'Offer',
+                price: '6.99',
+                priceCurrency: 'USD',
+                availability: 'https://schema.org/InStock',
+                url: stripeUrl,
+              },
+              {
+                '@type': 'Offer',
+                price: '16.99',
+                priceCurrency: 'USD',
+                availability: 'https://schema.org/InStock',
+                url: amazonUrl,
+              },
+            ],
+          })}
+        </script>
       </Helmet>
 
       {/* Hero Section */}
