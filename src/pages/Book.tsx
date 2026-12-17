@@ -17,7 +17,6 @@ interface BookPageProps {
   stripeUrl?: string;
   amazonUrl?: string;
   price?: string;
-  regularPrice?: string;
   paperbackPrice?: string;
 }
 
@@ -25,7 +24,6 @@ export const Book: React.FC<BookPageProps> = ({
   stripeUrl = 'https://buy.stripe.com/28EeVf1qZ40Ia8ubmm1B600',
   amazonUrl = 'https://a.co/d/07JJ6e3E',
   price = '$6.99 USD',
-  regularPrice = '$8.99 USD',
   paperbackPrice = '$16.99 USD',
 }) => {
   const shortDigitalPrice = price.replace(/\s*USD$/i, '');
@@ -571,22 +569,16 @@ export const Book: React.FC<BookPageProps> = ({
               <div className="h-full p-8 sm:p-10 bg-white text-[#1E2522] rounded-sm shadow-2xl flex flex-col justify-between space-y-6 text-left">
                 <div className="space-y-6">
                   <div className="text-center space-y-2.5">
-                    <div className="flex items-center justify-center gap-2.5 flex-wrap">
-                      <span className="text-[11px] uppercase tracking-widest text-[#C2613D] font-bold">
-                        Digital Edition · Instant Access
-                      </span>
-                      <span className="inline-block px-2 py-0.5 bg-[#C2613D]/10 text-[#C2613D] text-[10px] font-bold uppercase tracking-wider rounded-sm">
-                        Launch Special
-                      </span>
-                    </div>
+                    <span className="text-sm uppercase tracking-[0.2em] text-[#C2613D] font-bold block">
+                      Digital Edition · Instant Access
+                    </span>
                     <h3 className="text-2xl sm:text-3xl font-serif text-[#1F3D26] font-bold leading-snug">
                       The Patterns We Love By
                     </h3>
                     <p className="text-xs text-[#1E2522]/60">
                       By Sheri-Rae
                     </p>
-                    <div className="flex items-baseline justify-center gap-2 pt-1">
-                      <span className="text-sm line-through text-[#1E2522]/40 font-body">{regularPrice}</span>
+                    <div className="flex items-baseline justify-center pt-1">
                       <span className="text-3xl font-serif font-bold text-[#1F3D26]">{price}</span>
                     </div>
                   </div>
