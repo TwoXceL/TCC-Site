@@ -544,10 +544,10 @@ export const Book: React.FC<BookPageProps> = ({
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
             {/* Left: Sheri's Digital Edition | Instant Access Copy */}
-            <div className="lg:col-span-7 p-8 sm:p-10 bg-white/10 border border-white/15 rounded-sm backdrop-blur-sm space-y-6 text-left">
-              <h3 className="text-3xl sm:text-4xl font-serif text-white">
+            <div className="h-full p-8 sm:p-10 bg-white/10 border border-white/15 rounded-sm backdrop-blur-sm flex flex-col justify-center space-y-6 text-left">
+              <h3 className="text-3xl sm:text-4xl font-serif text-white text-center">
                 Digital Edition | Instant Access
               </h3>
 
@@ -566,68 +566,69 @@ export const Book: React.FC<BookPageProps> = ({
               </div>
             </div>
 
-            {/* Right: Stripe Checkout Card */}
-            <div className="lg:col-span-5">
-              <div className="p-8 bg-white text-[#1E2522] rounded-sm shadow-2xl space-y-6 text-left">
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <span className="text-[11px] uppercase tracking-widest text-[#C2613D] font-bold block">
-                      Digital Edition · Instant Access
-                    </span>
-                    <h3 className="text-2xl font-serif text-[#1F3D26] font-bold">
-                      The Patterns We Love By
-                    </h3>
-                    <p className="text-xs text-[#1E2522]/60 mt-1">
-                      By Sheri-Rae · EPUB + Companion Workbook PDF
-                    </p>
-                  </div>
-                  <div className="text-right shrink-0">
-                    <div className="flex items-baseline justify-end gap-1.5">
-                      <span className="text-xs line-through text-[#1E2522]/40 font-body">{regularPrice}</span>
-                      <span className="text-2xl font-serif font-bold text-[#1F3D26]">{price}</span>
+            {/* Right: Stripe & Amazon Checkout Card */}
+            <div className="h-full">
+              <div className="h-full p-8 sm:p-10 bg-white text-[#1E2522] rounded-sm shadow-2xl flex flex-col justify-between space-y-6 text-left">
+                <div className="space-y-6">
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <span className="text-[11px] uppercase tracking-widest text-[#C2613D] font-bold block">
+                        Digital Edition · Instant Access
+                      </span>
+                      <h3 className="text-2xl sm:text-3xl font-serif text-[#1F3D26] font-bold leading-snug mt-1">
+                        The Patterns We Love By
+                      </h3>
+                      <p className="text-xs text-[#1E2522]/60 mt-1">
+                        By Sheri-Rae
+                      </p>
                     </div>
-                    <span className="inline-block px-2 py-0.5 bg-[#C2613D]/10 text-[#C2613D] text-[10px] font-bold uppercase tracking-wider rounded-sm mt-0.5">
-                      Launch Special
-                    </span>
+                    <div className="text-right shrink-0">
+                      <div className="flex items-baseline justify-end gap-1.5">
+                        <span className="text-xs line-through text-[#1E2522]/40 font-body">{regularPrice}</span>
+                        <span className="text-2xl font-serif font-bold text-[#1F3D26]">{price}</span>
+                      </div>
+                      <span className="inline-block px-2 py-0.5 bg-[#C2613D]/10 text-[#C2613D] text-[10px] font-bold uppercase tracking-wider rounded-sm mt-0.5">
+                        Launch Special
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="space-y-3 pt-4 border-t border-[#1F3D26]/10">
+                    {highlights.map((h, i) => (
+                      <div key={i} className="flex items-center gap-2.5">
+                        <Check className="w-4 h-4 text-[#C2613D] shrink-0" />
+                        <span className="text-xs sm:text-sm font-body text-[#1E2522]/80">{h}</span>
+                      </div>
+                    ))}
                   </div>
                 </div>
 
-                <div className="space-y-3 pt-4 border-t border-[#1F3D26]/10">
-                  {highlights.map((h, i) => (
-                    <div key={i} className="flex items-center gap-2.5">
-                      <Check className="w-4 h-4 text-[#C2613D] shrink-0" />
-                      <span className="text-xs font-body text-[#1E2522]/80">{h}</span>
-                    </div>
-                  ))}
+                <div className="space-y-4 pt-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <a
+                      href={stripeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-4 bg-[#C2613D] text-white text-xs uppercase tracking-[0.16em] font-bold rounded-sm shadow hover:bg-[#A84F2E] transition-all cursor-pointer whitespace-nowrap"
+                    >
+                      <ShoppingBag size={15} />
+                      Buy Digital · {shortDigitalPrice}
+                    </a>
+
+                    <a
+                      href={amazonUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-4 border border-[#1F3D26]/25 text-[#1F3D26] text-xs uppercase tracking-[0.16em] font-bold rounded-sm hover:border-[#1F3D26] hover:bg-[#1F3D26]/5 transition-all cursor-pointer whitespace-nowrap"
+                    >
+                      Buy Amazon · {shortPaperbackPrice} <ArrowRight size={14} />
+                    </a>
+                  </div>
+
+                  <p className="text-[11px] text-center text-[#1E2522]/50 font-body">
+                    Secure 256-bit SSL encrypted checkout. Credit cards &amp; Apple Pay accepted.
+                  </p>
                 </div>
-
-                <a
-                  href={stripeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-3 py-4 bg-[#C2613D] text-white text-xs uppercase tracking-[0.25em] font-bold rounded-sm shadow hover:bg-[#A84F2E] transition-all cursor-pointer"
-                >
-                  <ShoppingBag size={16} />
-                  Instant Download · {price}
-                </a>
-
-                <div className="pt-2 text-center border-t border-[#1F3D26]/10">
-                  <span className="text-xs text-[#1E2522]/60 font-body block mb-2">
-                    Prefer a physical copy shipped to your door?
-                  </span>
-                  <a
-                    href={amazonUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest font-bold text-[#1F3D26] hover:text-[#C2613D] transition-colors cursor-pointer"
-                  >
-                    Order Paperback on Amazon · {paperbackPrice} <ArrowRight size={12} />
-                  </a>
-                </div>
-
-                <p className="text-[11px] text-center text-[#1E2522]/50 font-body">
-                  Secure 256-bit SSL encrypted checkout. Credit cards &amp; Apple Pay accepted.
-                </p>
               </div>
             </div>
           </div>
