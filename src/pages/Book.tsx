@@ -3,20 +3,15 @@ import { Helmet } from 'react-helmet-async';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   ArrowRight,
-  BookOpen,
   Sparkles,
   Check,
   ShieldCheck,
   ShoppingBag,
   ChevronLeft,
   ChevronRight,
-  Download,
-  Tablet,
 } from 'lucide-react';
 import { Footer } from '../components/Footer';
 import sheriPortrait from '../assets/images/sheri-headshot.webp';
-
-const WORKBOOK_DOWNLOAD_URL = '/downloads/The-Patterns-We-Love-By-Companion-Workbook.pdf';
 
 interface BookPageProps {
   stripeUrl?: string;
@@ -33,27 +28,27 @@ export const Book: React.FC<BookPageProps> = ({
   regularPrice = '$8.99 USD',
   paperbackPrice = '$16.99 USD',
 }) => {
+  const shortDigitalPrice = price.replace(/\s*USD$/i, '');
+  const shortPaperbackPrice = paperbackPrice.replace(/\s*USD$/i, '');
+
   const bookImages: Array<{
     webp?: string;
     jpg: string;
     alt: string;
-    title: string;
-    subtitle: string;
+    label: string;
     fit?: 'cover' | 'contain';
   }> = [
     {
       webp: '/images/book-cover-lakeside.webp',
       jpg: '/images/book-cover-lakeside.jpg',
       alt: 'The Patterns We Love By - Book Cover by Sheri-Rae',
-      title: 'Studio Edition',
-      subtitle: 'Paperback & Digital',
+      label: 'Front cover',
       fit: 'cover',
     },
     {
       jpg: '/images/book-back-cover-display.jpg',
       alt: 'The Patterns We Love By - Back Cover',
-      title: 'Back Cover',
-      subtitle: 'Book Overview',
+      label: 'Back cover',
       fit: 'contain',
     },
   ];
@@ -118,13 +113,6 @@ export const Book: React.FC<BookPageProps> = ({
     'Shift from defensive accommodation to genuine boundaries',
   ];
 
-  const compatibleReaders = [
-    'Apple Books',
-    'Kobo',
-    'Google Play Books',
-    'Kindle (via Send to Kindle)',
-  ];
-
   return (
     <div className="min-h-screen bg-[#FBFBFA] text-[#1E2522]">
       <Helmet>
@@ -137,7 +125,7 @@ export const Book: React.FC<BookPageProps> = ({
         <meta property="og:title" content="The Patterns We Love By — New Book by Sheri-Rae" />
         <meta
           property="og:description"
-          content="Understand yourself. Transform how you love. Order the Digital Edition (EPUB) or Paperback with the free 88-page Companion Workbook."
+          content="Understand yourself. Transform how you love. Order the Digital Edition (EPUB) with the 88-page Companion Workbook or Paperback on Amazon."
         />
         <meta property="og:image" content="https://theconsciouscollective.ca/images/book-cover-lakeside.jpg" />
         <meta property="og:type" content="book" />
@@ -225,32 +213,34 @@ export const Book: React.FC<BookPageProps> = ({
               ))}
             </div>
 
-            {/* CTA Buttons */}
-            <div className="pt-6 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-4">
-              <a
-                href={stripeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-3 px-7 py-4 bg-[#C2613D] text-white text-xs uppercase tracking-[0.22em] font-bold rounded-sm shadow-md hover:bg-[#A84F2E] transition-all cursor-pointer"
-              >
-                <ShoppingBag size={16} />
-                Get Digital Edition · {price}
-              </a>
+            {/* Side-by-Side CTA Buttons + Symmetrical Subtext */}
+            <div className="pt-6 w-full max-w-lg space-y-3.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <a
+                  href={stripeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-3.5 py-4 xl:px-5 bg-[#C2613D] text-white text-xs uppercase tracking-[0.13em] xl:tracking-[0.18em] font-bold rounded-sm shadow-md hover:bg-[#A84F2E] transition-all cursor-pointer whitespace-nowrap"
+                >
+                  <ShoppingBag size={15} />
+                  Buy Digital · {shortDigitalPrice}
+                </a>
 
-              <a
-                href={amazonUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-4 border border-[#1F3D26]/20 text-[#1F3D26] text-xs uppercase tracking-[0.22em] font-bold rounded-sm hover:border-[#1F3D26] hover:bg-[#1F3D26]/5 transition-all cursor-pointer"
-              >
-                Order Paperback on Amazon · {paperbackPrice} <ArrowRight size={14} />
-              </a>
+                <a
+                  href={amazonUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-3.5 py-4 xl:px-5 border border-[#1F3D26]/25 text-[#1F3D26] text-xs uppercase tracking-[0.13em] xl:tracking-[0.18em] font-bold rounded-sm hover:border-[#1F3D26] hover:bg-[#1F3D26]/5 transition-all cursor-pointer whitespace-nowrap"
+                >
+                  Buy Amazon · {shortPaperbackPrice} <ArrowRight size={14} />
+                </a>
+              </div>
+
+              <p className="w-full text-center text-[10.5px] sm:text-[11px] text-[#1E2522]/60 tracking-[0.08em] uppercase font-body flex items-center justify-center gap-1.5 leading-relaxed">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#3D5247] shrink-0" />
+                <span>Instant EPUB Download · USD &amp; CAD Accepted · Free 88-Page Companion Workbook</span>
+              </p>
             </div>
-
-            <p className="text-xs text-[#1E2522]/55 tracking-wider uppercase font-body flex items-center gap-2 pt-2">
-              <ShieldCheck className="w-4 h-4 text-[#3D5247] shrink-0" />
-              Instant EPUB Download · USD &amp; CAD Accepted · Free 88-Page Companion Workbook
-            </p>
           </motion.div>
 
           {/* Right: Interactive Auto-scrolling Book Gallery (3:2 landscape frame showcasing full lakeside cover & back cover) */}
@@ -313,11 +303,6 @@ export const Book: React.FC<BookPageProps> = ({
                   </button>
                 </div>
 
-                {/* Photo Caption Badge */}
-                <div className="absolute top-3.5 right-3.5 bg-black/45 backdrop-blur-md text-white px-3 py-1 rounded-full text-[10px] uppercase tracking-widest font-bold shadow-sm">
-                  {bookImages[activeImageIndex].title}
-                </div>
-
                 {/* Author Badge placed bottom-right over table/water so book cover stays completely unobstructed */}
                 <div className="absolute bottom-3.5 right-3.5 bg-white/95 backdrop-blur-sm border border-[#1F3D26]/10 px-3.5 py-1.5 rounded-lg shadow-lg">
                   <span className="text-[9px] uppercase tracking-widest text-[#C2613D] font-bold block">Author</span>
@@ -331,7 +316,7 @@ export const Book: React.FC<BookPageProps> = ({
                   <button
                     key={i}
                     onClick={() => setActiveImageIndex(i)}
-                    aria-label={`Show ${img.title}`}
+                    aria-label={`Show ${img.label}`}
                     className={`relative rounded-lg overflow-hidden transition-all duration-300 cursor-pointer bg-[#F5EEE4] ${
                       activeImageIndex === i
                         ? 'ring-2 ring-[#C2613D] scale-105 shadow-md opacity-100'
@@ -340,7 +325,7 @@ export const Book: React.FC<BookPageProps> = ({
                   >
                     <img
                       src={img.webp ?? img.jpg}
-                      alt={img.title}
+                      alt={img.label}
                       className="w-16 h-12 object-cover"
                     />
                   </button>
@@ -405,23 +390,17 @@ export const Book: React.FC<BookPageProps> = ({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: idx * 0.05 }}
-              className="p-6 border border-[#1F3D26]/10 rounded-sm bg-white hover:border-[#C2613D]/40 hover:shadow-md transition-all flex flex-col justify-between"
+              className="p-7 border border-[#1F3D26]/10 rounded-sm bg-white hover:border-[#C2613D]/40 hover:shadow-md transition-all flex flex-col"
             >
-              <div>
-                <span className="text-[11px] uppercase tracking-widest text-[#C2613D] font-bold mb-2.5 block">
-                  Chapter 0{idx + 1}
-                </span>
-                <h3 className="text-lg font-serif text-[#1F3D26] mb-2.5 leading-snug">
-                  {ch.title}
-                </h3>
-                <p className="text-xs font-body text-[#1E2522]/70 leading-relaxed">
-                  {ch.description}
-                </p>
-              </div>
-              <div className="pt-4 mt-5 border-t border-[#1F3D26]/5 flex items-center gap-2 text-[11px] uppercase tracking-wider text-[#3D5247] font-bold">
-                <BookOpen size={13} className="text-[#C2613D]" />
-                Guided Exploration
-              </div>
+              <span className="text-[11px] uppercase tracking-widest text-[#C2613D] font-bold mb-3 block">
+                Chapter 0{idx + 1}
+              </span>
+              <h3 className="text-xl md:text-2xl font-serif text-[#1F3D26] mb-3 leading-snug">
+                {ch.title}
+              </h3>
+              <p className="text-sm md:text-base font-body text-[#1E2522]/75 leading-relaxed">
+                {ch.description}
+              </p>
             </motion.div>
           ))}
         </div>
@@ -464,13 +443,6 @@ export const Book: React.FC<BookPageProps> = ({
               transition={{ duration: 0.7 }}
               className="lg:col-span-7 space-y-6"
             >
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#C2613D]/10 border border-[#C2613D]/25 rounded-full">
-                <BookOpen className="w-3.5 h-3.5 text-[#C2613D]" />
-                <span className="text-[12px] uppercase tracking-[0.3em] font-bold text-[#C2613D]">
-                  Companion Workbook
-                </span>
-              </div>
-
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif text-[#1F3D26] leading-tight">
                 88 Pages of Self-Inquiry, Prompts &amp; Relational Mapping
               </h2>
@@ -512,22 +484,11 @@ export const Book: React.FC<BookPageProps> = ({
 
               <div className="pt-2 flex flex-wrap items-center gap-4 text-xs font-body text-[#3D5247] font-semibold">
                 <span className="flex items-center gap-1.5">
-                  <Check className="w-4 h-4 text-[#C2613D]" /> Free downloadable companion for paperback &amp; digital readers
+                  <Check className="w-4 h-4 text-[#C2613D]" /> Complete 88-page workbook included free with every digital copy
                 </span>
                 <span className="flex items-center gap-1.5">
                   <Check className="w-4 h-4 text-[#C2613D]" /> Formatted for digital PDF note-taking or printing at home
                 </span>
-              </div>
-
-              <div className="pt-2">
-                <a
-                  href={WORKBOOK_DOWNLOAD_URL}
-                  download="The-Patterns-We-Love-By-Companion-Workbook.pdf"
-                  className="inline-flex items-center justify-center gap-2.5 px-7 py-4 bg-[#1F3D26] text-white text-xs uppercase tracking-[0.22em] font-bold rounded-sm shadow hover:bg-[#2C5436] transition-all cursor-pointer"
-                >
-                  <Download size={15} />
-                  Download Free Companion Workbook (PDF)
-                </a>
               </div>
             </motion.div>
           </div>
@@ -584,13 +545,6 @@ export const Book: React.FC<BookPageProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             {/* Left: Sheri's Digital Edition | Instant Access Copy */}
             <div className="lg:col-span-7 p-8 sm:p-10 bg-white/10 border border-white/15 rounded-sm backdrop-blur-sm space-y-6 text-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#D1AB76]/20 border border-[#D1AB76]/35 rounded-full">
-                <Tablet className="w-3.5 h-3.5 text-[#D1AB76]" />
-                <span className="text-[11px] uppercase tracking-[0.25em] font-bold text-[#D1AB76]">
-                  Universal E-Reader Format
-                </span>
-              </div>
-
               <h3 className="text-3xl sm:text-4xl font-serif text-white">
                 Digital Edition | Instant Access
               </h3>
@@ -603,20 +557,10 @@ export const Book: React.FC<BookPageProps> = ({
                 Adjust your text size, personalize your reading experience and explore at your own pace.
               </p>
 
-              <div className="pt-4 border-t border-white/15 space-y-3">
+              <div className="pt-4 border-t border-white/15">
                 <p className="text-sm font-body text-[#D1AB76] font-semibold">
                   Compatible with Apple Books, Kobo, Google Play Books and Kindle (via Send to Kindle).
                 </p>
-                <div className="flex flex-wrap gap-2 pt-1">
-                  {compatibleReaders.map((reader) => (
-                    <span
-                      key={reader}
-                      className="px-3 py-1 bg-white/10 border border-white/15 rounded-full text-xs font-body text-white/90"
-                    >
-                      {reader}
-                    </span>
-                  ))}
-                </div>
               </div>
             </div>
 

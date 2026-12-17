@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
@@ -30,11 +30,10 @@ interface VerificationState {
   errorMessage?: string;
 }
 
-const WORKBOOK_PUBLIC_PATH = '/downloads/The-Patterns-We-Love-By-Companion-Workbook.pdf';
-
 export const BookDownload: React.FC = () => {
   const [searchParams] = useSearchParams();
   const sessionId = (searchParams.get('session_id') ?? '').trim();
+  const autoTriggeredRef = useRef(false);
 
   const [state, setState] = useState<VerificationState>(() =>
     sessionId
@@ -43,7 +42,7 @@ export const BookDownload: React.FC = () => {
           status: 'missing',
           files: [],
           errorMessage:
-            'No Stripe checkout session ID was found in this link. Please open the download redirect right after completing your Stripe checkout.',
+            'No Stripe checkout session ID was found in this link. Please open your post-checkout redirect link directly after completing payment.',
         },
   );
 
@@ -57,12 +56,13 @@ export const BookDownload: React.FC = () => {
         status: 'missing',
         files: [],
         errorMessage:
-          'No Stripe checkout session ID was found in this link. Please open the download redirect right after completing your Stripe checkout.',
+          'No Stripe checkout session ID was found in this link. Please open your post-checkout redirect link directly after completing payment.',
       });
       return;
     }
 
     let cancelled = false;
+    autoTriggeredRef.current = false;
     setState({ status: 'loading', files: [] });
 
     fetch(`/api/ebook-delivery.php?action=verify&session_id=${encodeURIComponent(sessionId)}`, {
@@ -105,6 +105,33 @@ export const BookDownload: React.FC = () => {
     };
   }, [sessionId]);
 
+  // Automatically trigger sequential downloads of the EPUB book and PDF workbook once verified
+  useEffect(() => {
+    if (state.status !== 'verified' || state.files.length === 0 || autoTriggeredRef.current) {
+      return;
+    }
+    autoTriggeredRef.current = true;
+
+    const timers: number[] = [];
+    const frames: HTMLIFrameElement[] = [];
+
+    state.files.forEach((file, idx) => {
+      const timer = window.setTimeout(() => {
+        const iframe = document.createElement('iframe');
+        iframe.style.display = 'none';
+        iframe.src = file.download_url;
+        document.body.appendChild(iframe);
+        frames.push(iframe);
+      }, idx * 1000);
+      timers.push(timer);
+    });
+
+    return () => {
+      timers.forEach((t) => window.clearTimeout(t));
+      frames.forEach((f) => f.remove());
+    };
+  }, [state.status, state.files]);
+
   return (
     <div className="min-h-screen bg-[#FBFBFA] text-[#1E2522] flex flex-col justify-between">
       <Helmet>
@@ -126,7 +153,7 @@ export const BookDownload: React.FC = () => {
             <Loader2 className="w-8 h-8 text-[#C2613D] animate-spin mx-auto" />
             <h1 className="text-3xl font-serif text-[#1F3D26]">Verifying Your Purchase</h1>
             <p className="text-sm font-body text-[#1E2522]/75 max-w-md mx-auto leading-relaxed">
-              Confirming your Stripe checkout session and preparing your digital book and companion workbook downloads.
+              Confirming your Stripe checkout session and preparing your EPUB book and 88-page Companion Workbook PDF.
             </p>
           </div>
         )}
@@ -141,10 +168,10 @@ export const BookDownload: React.FC = () => {
                 </span>
               </div>
               <h1 className="text-3xl sm:text-4xl font-serif text-[#1F3D26]">
-                Thank You{state.customerName ? `, ${state.customerName}` : ''}. Your Downloads Are Ready.
+                Thank You{state.customerName ? `, ${state.customerName}` : ''}. Your Downloads Have Started.
               </h1>
               <p className="text-sm sm:text-base font-body text-[#1E2522]/75 leading-relaxed">
-                Download both files below to your device. Bookmark this page if you would like to download them onto a second device as well.
+                Your EPUB book and 88-page Companion Workbook PDF are downloading automatically. If your browser blocked either download, use the buttons below.
               </p>
             </div>
 
@@ -201,29 +228,12 @@ export const BookDownload: React.FC = () => {
               <AlertCircle className="w-6 h-6 text-[#C2613D] shrink-0 mt-0.5" />
               <div className="space-y-2">
                 <h1 className="text-2xl sm:text-3xl font-serif text-[#1F3D26]">
-                  Download Verification Required
+                  Purchase Verification Required
                 </h1>
                 <p className="text-sm font-body text-[#1E2522]/80 leading-relaxed">
                   {state.errorMessage}
                 </p>
               </div>
-            </div>
-
-            <div className="p-5 bg-[#FAF6F0] border border-[#1F3D26]/10 rounded-sm space-y-3">
-              <h2 className="text-base font-serif font-bold text-[#1F3D26]">
-                Free 88-Page Companion Workbook
-              </h2>
-              <p className="text-xs font-body text-[#1E2522]/75 leading-relaxed">
-                Looking for the free printable Companion Reflection Workbook referenced inside the book? You can download the PDF directly below:
-              </p>
-              <a
-                href={WORKBOOK_PUBLIC_PATH}
-                download="The-Patterns-We-Love-By-Companion-Workbook.pdf"
-                className="inline-flex items-center gap-2 px-5 py-3 bg-[#1F3D26] text-white text-xs uppercase tracking-[0.2em] font-bold rounded-sm hover:bg-[#2C5436] transition-all cursor-pointer"
-              >
-                <Download size={14} />
-                Download Free Companion Workbook (PDF)
-              </a>
             </div>
 
             <div className="pt-4 border-t border-[#1F3D26]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-body text-[#1E2522]/70">

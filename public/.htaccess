@@ -40,7 +40,7 @@ Options -Indexes
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
-  RewriteRule ^protected-downloads(/|$) - [F,L]
+  RewriteRule ^(protected-downloads|downloads)(/|$) - [F,L]
   RewriteRule ^api/ - [L]
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f

@@ -185,7 +185,7 @@ $catalog = [
         'format' => 'PDF',
         'mime' => 'application/pdf',
         'filename' => 'The-Patterns-We-Love-By-Companion-Workbook.pdf',
-        'disk_path' => dirname(__DIR__) . '/downloads/The-Patterns-We-Love-By-Companion-Workbook.pdf',
+        'disk_path' => dirname(__DIR__) . '/protected-downloads/The-Patterns-We-Love-By-Companion-Workbook.pdf',
     ],
 ];
 
@@ -205,11 +205,11 @@ if ($action === 'verify') {
         }
     }
 
-    if (count($availableFiles) === 0) {
+    if (count($availableFiles) < count($catalog)) {
         respond_json(503, [
             'verified' => false,
             'code' => 'FILES_MISSING',
-            'error' => 'Digital book files are temporarily unavailable on the server.',
+            'error' => 'One or more digital book files are temporarily unavailable on the server.',
         ]);
     }
 

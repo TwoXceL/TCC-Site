@@ -20,7 +20,7 @@ function renderWithRouter(ui: React.ReactElement, initialEntry: string) {
   return { html, jsonLd };
 }
 
-test('Book page renders restored $6.99 USD Stripe Digital Edition CTAs alongside $16.99 USD Amazon Paperback CTAs', () => {
+test('Book page renders side-by-side "Buy Digital · $6.99" and "Buy Amazon · $16.99" Hero CTAs plus Order section CTAs', () => {
   const { html, jsonLd } = renderWithRouter(<Book />, '/books/the-patterns-we-love-by');
 
   const stripeUrl = 'https://buy.stripe.com/28EeVf1qZ40Ia8ubmm1B600';
@@ -40,17 +40,61 @@ test('Book page renders restored $6.99 USD Stripe Digital Edition CTAs alongside
     `Expected Amazon paperback CTA in both Hero and Order sections (found ${amazonMatches.length})`,
   );
 
-  assert.equal(html.includes('$6.99 USD'), true, 'Expected $6.99 USD launch digital price');
-  assert.equal(html.includes('$8.99 USD'), true, 'Expected $8.99 USD regular digital price');
-  assert.equal(html.includes('$16.99 USD'), true, 'Expected $16.99 USD paperback price');
+  assert.equal(html.includes('Buy Digital · $6.99'), true, 'Expected concise "Buy Digital · $6.99" Hero button');
+  assert.equal(html.includes('Buy Digital · $6.99 USD'), false, 'Expected USD dropped from Hero Buy Digital button');
+  assert.equal(html.includes('Buy Amazon · $16.99'), true, 'Expected concise "Buy Amazon · $16.99" Hero button');
+  assert.equal(html.includes('Buy Amazon · $16.99 USD'), false, 'Expected USD dropped from Hero Buy Amazon button');
   assert.equal(jsonLd.includes(stripeUrl), true, 'Expected JSON-LD offers to include Stripe digital offer');
   assert.equal(jsonLd.includes(amazonUrl), true, 'Expected JSON-LD offers to include Amazon paperback offer');
 });
 
-test('Book page includes verbatim Digital Edition | Instant Access EPUB copy and replaces Studio Edition cover with lakeside photo', () => {
+test('Book page applies all requested UI removals while preserving Author badge, lakeside cover, and verbatim EPUB copy', () => {
   const { html, jsonLd } = renderWithRouter(<Book />, '/books/the-patterns-we-love-by');
 
-  // Exact copy requested by Sheri
+  // 1 & 2: Remove Studio Edition / Back Cover overlay pill on photo, keep Author Sheri-Rae badge
+  assert.equal(html.includes('>Studio Edition<'), false, 'Expected Studio Edition photo pill to be removed');
+  assert.equal(html.includes('>Back Cover<'), false, 'Expected Back Cover photo pill to be removed');
+  assert.equal(html.includes('>Author<'), true, 'Expected Author badge to remain on cover photo');
+  assert.equal(html.includes('>Sheri-Rae<'), true, 'Expected Sheri-Rae name to remain on Author badge');
+
+  // 4: Remove Guided Exploration footer under all 8 chapter cards & increase chapter headline/body font sizes
+  assert.equal(html.includes('Guided Exploration'), false, 'Expected Guided Exploration footer removed from chapter cards');
+  assert.equal(html.includes('text-xl md:text-2xl font-serif'), true, 'Expected increased chapter headline font size');
+  assert.equal(html.includes('text-sm md:text-base font-body'), true, 'Expected increased chapter body font size');
+
+  // 5 & 6: Remove Companion Workbook eyebrow pill and remove public free workbook download button/link
+  assert.equal(
+    html.includes('>Companion Workbook<'),
+    false,
+    'Expected Companion Workbook eyebrow pill removed',
+  );
+  assert.equal(
+    html.includes('Download Free Companion Workbook'),
+    false,
+    'Expected free workbook download button removed from Book page',
+  );
+  assert.equal(
+    html.includes('/downloads/The-Patterns-We-Love-By-Companion-Workbook.pdf'),
+    false,
+    'Expected public workbook PDF link removed from Book page',
+  );
+
+  // 7 & 8: Remove Universal E-Reader Format pill and duplicate reader pills, while keeping verbatim EPUB copy
+  assert.equal(
+    html.includes('Universal E-Reader Format'),
+    false,
+    'Expected Universal E-Reader Format pill removed',
+  );
+  assert.equal(
+    html.includes('>Apple Books<'),
+    false,
+    'Expected duplicate Apple Books pill removed below compatibility sentence',
+  );
+  assert.equal(
+    html.includes('>Kobo<'),
+    false,
+    'Expected duplicate Kobo pill removed below compatibility sentence',
+  );
   assert.equal(
     html.includes('Digital Edition | Instant Access'),
     true,
@@ -74,14 +118,9 @@ test('Book page includes verbatim Digital Edition | Instant Access EPUB copy and
     'Expected verbatim device compatibility sentence',
   );
 
-  // New cover photo replaces old editorial hero while keeping back cover photo
-  assert.equal(html.includes('/images/book-cover-lakeside.jpg'), true, 'Expected new lakeside cover JPG in gallery');
-  assert.equal(html.includes('/images/book-cover-lakeside.webp'), true, 'Expected new lakeside cover WebP in gallery');
-  assert.equal(
-    html.includes('/images/book-3d-editorial-hero'),
-    false,
-    'Expected old wrong Studio Edition cover image to be removed from Book page',
-  );
+  // Cover assets
+  assert.equal(html.includes('/images/book-cover-lakeside.jpg'), true, 'Expected new lakeside cover JPG');
+  assert.equal(html.includes('/images/book-cover-lakeside.webp'), true, 'Expected new lakeside cover WebP');
   assert.equal(
     html.includes('property="og:image" content="https://theconsciouscollective.ca/images/book-cover-lakeside.jpg"') &&
       jsonLd.includes('https://theconsciouscollective.ca/images/book-cover-lakeside.jpg'),
@@ -93,16 +132,9 @@ test('Book page includes verbatim Digital Edition | Instant Access EPUB copy and
     true,
     'Expected existing back cover thumbnail to remain in gallery',
   );
-
-  // Free Companion Workbook PDF download link in the Workbook section
-  assert.equal(
-    html.includes('/downloads/The-Patterns-We-Love-By-Companion-Workbook.pdf'),
-    true,
-    'Expected free Companion Workbook PDF download button in the Workbook section',
-  );
 });
 
-test('BookDownload page renders noindex meta and clear missing-session error state without session_id', () => {
+test('BookDownload page does not expose workbook download before Stripe purchase verification', () => {
   const { html } = renderWithRouter(<BookDownload />, '/books/download');
 
   assert.equal(
@@ -116,41 +148,52 @@ test('BookDownload page renders noindex meta and clear missing-session error sta
     'Expected support email fallback on missing session state',
   );
   assert.equal(
-    html.includes('/downloads/The-Patterns-We-Love-By-Companion-Workbook.pdf'),
-    true,
-    'Expected free Companion Workbook link to also be accessible from download page',
+    html.includes('The-Patterns-We-Love-By-Companion-Workbook.pdf'),
+    false,
+    'Expected BookDownload missing-session state NOT to expose unverified workbook download link',
   );
 });
 
-test('Protected EPUB, free Workbook PDF, and PHP Stripe verification endpoint exist with strict Apache protection and zero simulated fallbacks', () => {
+test('Both EPUB book and 88-page Workbook PDF are stored inside protected-downloads and served only after Stripe verification', () => {
   const rootDir = process.cwd();
   const epubPath = path.join(rootDir, 'public', 'protected-downloads', 'The_Patterns_We_Love_By_Formatted.epub');
-  const workbookPath = path.join(rootDir, 'public', 'downloads', 'The-Patterns-We-Love-By-Companion-Workbook.pdf');
+  const protectedWorkbookPath = path.join(
+    rootDir,
+    'public',
+    'protected-downloads',
+    'The-Patterns-We-Love-By-Companion-Workbook.pdf',
+  );
+  const publicWorkbookPath = path.join(
+    rootDir,
+    'public',
+    'downloads',
+    'The-Patterns-We-Love-By-Companion-Workbook.pdf',
+  );
   const protectedHtaccess = path.join(rootDir, 'public', 'protected-downloads', '.htaccess');
   const rootHtaccess = path.join(rootDir, 'public', '.htaccess');
   const phpEndpoint = path.join(rootDir, 'public', 'api', 'ebook-delivery.php');
 
   assert.equal(fs.existsSync(epubPath), true, 'Expected protected EPUB file to exist');
   assert.equal(fs.statSync(epubPath).size > 4_000_000, true, 'Expected full 4.1MB EPUB file');
-  assert.equal(fs.existsSync(workbookPath), true, 'Expected 88-page Companion Workbook PDF to exist');
-  assert.equal(fs.statSync(workbookPath).size > 3_500_000, true, 'Expected full 3.67MB Workbook PDF file');
+  assert.equal(fs.existsSync(protectedWorkbookPath), true, 'Expected Workbook PDF inside protected-downloads/');
+  assert.equal(fs.statSync(protectedWorkbookPath).size > 3_500_000, true, 'Expected full 3.67MB Workbook PDF file');
+  assert.equal(fs.existsSync(publicWorkbookPath), false, 'Expected no public unverified Workbook PDF in public/downloads/');
   assert.equal(
     fs.readFileSync(protectedHtaccess, 'utf8').includes('Require all denied'),
     true,
     'Expected protected-downloads/.htaccess to deny all direct HTTP access',
   );
   assert.equal(
-    fs.readFileSync(rootHtaccess, 'utf8').includes('RewriteRule ^protected-downloads(/|$) - [F,L]'),
+    fs.readFileSync(rootHtaccess, 'utf8').includes('RewriteRule ^(protected-downloads|downloads)(/|$) - [F,L]'),
     true,
-    'Expected root .htaccess to return 403 Forbidden for protected-downloads',
+    'Expected root .htaccess to return 403 Forbidden for protected-downloads and downloads',
   );
-  assert.equal(fs.existsSync(phpEndpoint), true, 'Expected public/api/ebook-delivery.php to exist');
 
   const phpSource = fs.readFileSync(phpEndpoint, 'utf8');
   assert.equal(
-    phpSource.includes('https://api.stripe.com/v1/checkout/sessions/'),
+    phpSource.includes("/protected-downloads/The-Patterns-We-Love-By-Companion-Workbook.pdf"),
     true,
-    'Expected PHP endpoint to verify checkout session directly with Stripe API',
+    'Expected PHP endpoint to stream Workbook PDF from protected-downloads after payment verification',
   );
   assert.equal(
     phpSource.includes("payment_status'] ?? '') !== 'paid'"),
