@@ -36,10 +36,12 @@ Options -Indexes
   </FilesMatch>
 </IfModule>
 
-# SPA routing — send all requests to index.html
+# SPA routing — send all requests to index.html (protecting downloads & allowing PHP API)
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+  RewriteRule ^protected-downloads(/|$) - [F,L]
+  RewriteRule ^api/ - [L]
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d

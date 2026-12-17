@@ -27,6 +27,9 @@ const Contact = lazy(() => import('./pages/Contact').then((m) => ({ default: m.C
 const Blog = lazy(() => import('./pages/Blog').then((m) => ({ default: m.Blog })));
 const BlogPost = lazy(() => import('./pages/BlogPost').then((m) => ({ default: m.BlogPost })));
 const Book = lazy(() => import('./pages/Book').then((m) => ({ default: m.Book })));
+const BookDownload = lazy(() =>
+  import('./pages/BookDownload').then((m) => ({ default: m.BookDownload })),
+);
 const NotFound = lazy(() => import('./pages/NotFound').then((m) => ({ default: m.NotFound })));
 
 const Router = import.meta.env.BASE_URL !== '/' ? HashRouter : BrowserRouter;
@@ -54,6 +57,7 @@ export default function App() {
             <Route path="/services/:id" element={<ServiceDetail />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
+            <Route path="/books/download" element={<BookDownload />} />
             <Route path="/books/the-patterns-we-love-by" element={<Book />} />
             <Route path="/the-patterns-we-love-by" element={<Book />} />
             <Route path="/books" element={<Book />} />
