@@ -570,26 +570,24 @@ export const Book: React.FC<BookPageProps> = ({
             <div className="h-full">
               <div className="h-full p-8 sm:p-10 bg-white text-[#1E2522] rounded-sm shadow-2xl flex flex-col justify-between space-y-6 text-left">
                 <div className="space-y-6">
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <span className="text-[11px] uppercase tracking-widest text-[#C2613D] font-bold block">
+                  <div className="text-center space-y-2.5">
+                    <div className="flex items-center justify-center gap-2.5 flex-wrap">
+                      <span className="text-[11px] uppercase tracking-widest text-[#C2613D] font-bold">
                         Digital Edition · Instant Access
                       </span>
-                      <h3 className="text-2xl sm:text-3xl font-serif text-[#1F3D26] font-bold leading-snug mt-1">
-                        The Patterns We Love By
-                      </h3>
-                      <p className="text-xs text-[#1E2522]/60 mt-1">
-                        By Sheri-Rae
-                      </p>
-                    </div>
-                    <div className="text-right shrink-0">
-                      <div className="flex items-baseline justify-end gap-1.5">
-                        <span className="text-xs line-through text-[#1E2522]/40 font-body">{regularPrice}</span>
-                        <span className="text-2xl font-serif font-bold text-[#1F3D26]">{price}</span>
-                      </div>
-                      <span className="inline-block px-2 py-0.5 bg-[#C2613D]/10 text-[#C2613D] text-[10px] font-bold uppercase tracking-wider rounded-sm mt-0.5">
+                      <span className="inline-block px-2 py-0.5 bg-[#C2613D]/10 text-[#C2613D] text-[10px] font-bold uppercase tracking-wider rounded-sm">
                         Launch Special
                       </span>
+                    </div>
+                    <h3 className="text-2xl sm:text-3xl font-serif text-[#1F3D26] font-bold leading-snug">
+                      The Patterns We Love By
+                    </h3>
+                    <p className="text-xs text-[#1E2522]/60">
+                      By Sheri-Rae
+                    </p>
+                    <div className="flex items-baseline justify-center gap-2 pt-1">
+                      <span className="text-sm line-through text-[#1E2522]/40 font-body">{regularPrice}</span>
+                      <span className="text-3xl font-serif font-bold text-[#1F3D26]">{price}</span>
                     </div>
                   </div>
 
