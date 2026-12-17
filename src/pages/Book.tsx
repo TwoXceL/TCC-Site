@@ -392,13 +392,13 @@ export const Book: React.FC<BookPageProps> = ({
               transition={{ duration: 0.4, delay: idx * 0.05 }}
               className="p-7 border border-[#1F3D26]/10 rounded-sm bg-white hover:border-[#C2613D]/40 hover:shadow-md transition-all flex flex-col"
             >
-              <span className="text-[11px] uppercase tracking-widest text-[#C2613D] font-bold mb-3 block">
+              <span className="text-[11px] uppercase tracking-widest text-[#C2613D] font-bold mb-3 block text-center">
                 Chapter 0{idx + 1}
               </span>
-              <h3 className="text-xl md:text-2xl font-serif text-[#1F3D26] mb-3 leading-snug">
+              <h3 className="text-xl md:text-2xl font-serif text-[#1F3D26] mb-3 leading-snug text-center">
                 {ch.title}
               </h3>
-              <p className="text-sm md:text-base font-body text-[#1E2522]/75 leading-relaxed">
+              <p className="text-sm md:text-base font-body text-[#1E2522]/75 leading-relaxed text-left">
                 {ch.description}
               </p>
             </motion.div>
@@ -470,24 +470,26 @@ export const Book: React.FC<BookPageProps> = ({
                     desc: 'Practical tools to separate fact, feeling, and story when discussing disagreements and needs.',
                   },
                 ].map((item, i) => (
-                  <div key={i} className="p-4 bg-white/90 border border-[#1F3D26]/10 rounded-sm space-y-1">
-                    <h4 className="text-sm font-serif font-bold text-[#1F3D26] flex items-center gap-2">
-                      <Check className="w-3.5 h-3.5 text-[#C2613D]" />
+                  <div key={i} className="p-5 bg-white/90 border border-[#1F3D26]/10 rounded-sm space-y-1.5">
+                    <h4 className="text-base md:text-lg font-serif font-bold text-[#1F3D26] flex items-center gap-2">
+                      <Check className="w-4 h-4 text-[#C2613D] shrink-0" />
                       {item.title}
                     </h4>
-                    <p className="text-xs font-body text-[#1E2522]/70 leading-relaxed">
+                    <p className="text-sm font-body text-[#1E2522]/75 leading-relaxed">
                       {item.desc}
                     </p>
                   </div>
                 ))}
               </div>
 
-              <div className="pt-2 flex flex-wrap items-center gap-4 text-xs font-body text-[#3D5247] font-semibold">
-                <span className="flex items-center gap-1.5">
-                  <Check className="w-4 h-4 text-[#C2613D]" /> Complete 88-page workbook included free with every digital copy
+              <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm font-body text-[#3D5247] font-semibold">
+                <span className="flex items-start gap-2">
+                  <Check className="w-4 h-4 text-[#C2613D] shrink-0 mt-0.5" />
+                  <span>Complete 88-page workbook included free with every digital copy</span>
                 </span>
-                <span className="flex items-center gap-1.5">
-                  <Check className="w-4 h-4 text-[#C2613D]" /> Formatted for digital PDF note-taking or printing at home
+                <span className="flex items-start gap-2">
+                  <Check className="w-4 h-4 text-[#C2613D] shrink-0 mt-0.5" />
+                  <span>Formatted for digital PDF note-taking or printing at home</span>
                 </span>
               </div>
             </motion.div>
